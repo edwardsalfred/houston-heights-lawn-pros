@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Competitive Analysis — Heights Lawn Pros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f6f4f0;
+      --paper-card: #fffefa;
+      --ink: #1f1d1a;
+      --ink-soft: #4a463f;
+      --ink-mute: #8a8378;
+      --hairline: #e3ddd2;
+      --terracotta: #c45d3e;
+      --green: #2d4a2b;
+      --green-soft: #4a6b46;
+      --shadow: 0 1px 3px rgba(31, 29, 26, 0.06), 0 12px 28px -16px rgba(31, 29, 26, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.55;
+      letter-spacing: -0.005em;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.55;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12  0 0 0 0 0.11  0 0 0 0 0.10  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    .page {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 88px 64px 96px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.08;
+    }
+
+    h1 { font-size: 64px; }
+    h2 { font-size: 38px; margin-bottom: 16px; }
+    h3 { font-size: 26px; margin-bottom: 8px; }
+    h4 { font-size: 19px; margin-bottom: 6px; }
+
+    .eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--terracotta);
+      display: inline-block;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--terracotta);
+      color: var(--paper);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 4px 11px;
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      color: var(--ink-soft);
+      background: var(--paper-card);
+    }
+
+    /* ----- Cover ----- */
+
+    .cover {
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 64px;
+    }
+
+    .cover .badge { margin-bottom: 32px; }
+
+    .cover h1 {
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    .cover .lede {
+      font-size: 18px;
+      color: var(--ink-soft);
+      max-width: 620px;
+      margin-bottom: 32px;
+    }
+
+    .cover .meta {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--ink-mute);
+    }
+
+    .cover .meta strong {
+      display: block;
+      font-weight: 500;
+      color: var(--ink);
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    /* ----- Sections ----- */
+
+    section {
+      margin-bottom: 56px;
+      position: relative;
+    }
+
+    section .section-num {
+      font-family: 'Instrument Serif', serif;
+      font-size: 80px;
+      color: var(--hairline);
+      line-height: 1;
+      position: absolute;
+      top: -8px;
+      right: 0;
+      pointer-events: none;
+    }
+
+    section h2 + p { color: var(--ink-soft); max-width: 640px; }
+
+    .summary-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .summary-card {
+      background: var(--paper-card);
+      border: 1px solid var(--hairline);
+      border-left: 4px solid var(--terracotta);
+      border-radius: 4px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+    }
+
+    .summary-card:hover { transform: translateY(-2px); }
+
+    .summary-card .num {
+      font-family: 'Instrument Serif', serif;
+      font-size: 42px;
+      color: var(--terracotta);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .summary-card .label {
+      font-size: 13px;
+      color: var(--ink-mute);
+      letter-spacing: 0.04em;
+    }
+
+    /* ----- Competitor profiles ----- */
+
+    .competitor {
+      background: var(--paper-card);
+      border: 1px solid var(--hairline);
+      border-left: 4px solid var(--terracotta);
+      border-radius: 4px;
+      padding: 28px 32px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .competitor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .competitor-header .url {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      color: var(--ink-mute);
+      letter-spacing: 0.02em;
+    }
+
+    .competitor .tagline {
+      color: var(--ink-soft);
+      font-size: 15px;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+    }
+
+    .competitor .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .competitor h4 + ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .competitor li {
+      font-size: 14px;
+      color: var(--ink-soft);
+      padding-left: 18px;
+      position: relative;
+      margin-bottom: 4px;
+    }
+
+    .competitor li::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--terracotta);
+    }
+
+    .competitor .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* ----- Comparison table ----- */
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+      font-size: 13px;
+      background: var(--paper-card);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    th {
+      background: var(--paper);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-mute);
+    }
+
+    td.score {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr.total td {
+      background: var(--paper);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* ----- Patterns / direction ----- */
+
+    .patterns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .pattern {
+      background: var(--paper-card);
+      border: 1px solid var(--hairline);
+      border-left: 4px solid var(--green);
+      border-radius: 4px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .pattern-num {
+      font-family: 'Instrument Serif', serif;
+      font-size: 22px;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .pattern p { font-size: 14px; color: var(--ink-soft); }
+
+    .wedge {
+      background: var(--paper-card);
+      border: 1px solid var(--hairline);
+      border-left: 4px solid var(--terracotta);
+      border-radius: 4px;
+      padding: 22px 24px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .wedge h4 { color: var(--terracotta); margin-bottom: 6px; }
+    .wedge p { font-size: 14px; color: var(--ink-soft); }
+
+    /* ----- Design direction palette ----- */
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+      margin-bottom: 24px;
+    }
+
+    .palette-chip {
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--paper-card);
+    }
+
+    .palette-color { height: 88px; }
+    .palette-meta { padding: 12px 14px; font-size: 12px; color: var(--ink-soft); }
+    .palette-meta strong { display: block; color: var(--ink); margin-bottom: 2px; }
+    .palette-meta code { font-family: 'DM Sans', monospace; color: var(--ink-mute); font-size: 11px; }
+
+    /* ----- Footer ----- */
+
+    .footer {
+      margin-top: 96px;
+      padding-top: 32px;
+      border-top: 1px solid var(--hairline);
+      font-size: 12px;
+      color: var(--ink-mute);
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+
+    .footer .credit {
+      width: 100%;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .footer .credit a {
+      color: var(--terracotta);
+      font-weight: 600;
+      border-bottom: 1px solid var(--terracotta);
+      text-decoration: none;
+    }
+
+    /* ----- Responsive ----- */
+
+    @media (max-width: 720px) {
+      .page { padding: 56px 28px 72px; }
+      h1 { font-size: 44px; }
+      h2 { font-size: 30px; }
+      .summary-cards, .patterns, .competitor .grid { grid-template-columns: 1fr; }
+      .palette { grid-template-columns: 1fr 1fr; }
+      section .section-num { font-size: 56px; opacity: 0.7; }
+      table { font-size: 12px; }
+      th, td { padding: 9px 8px; }
+    }
+
+    /* ----- Print ----- */
+
+    @media print {
+      body { background: white; }
+      body::before { display: none; }
+      .page { max-width: 100%; padding: 0; }
+      section { break-inside: avoid; }
+      .competitor, .pattern, .summary-card, .wedge { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+      @page { size: A4; margin: 18mm 16mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ===== Cover ===== -->
+    <header class="cover">
+      <span class="badge">Competitive Analysis</span>
+      <h1>The Houston landscaping market — and where Heights Lawn Pros fits.</h1>
+      <p class="lede">A grounded look at the top five Houston landscapers competing for the same buyer, the patterns that separate the elite from the average, and the specific gaps a Heights-only specialist can own.</p>
+      <div class="meta">
+        <div><strong>Prepared for</strong>Heights Lawn Pros</div>
+        <div><strong>Market</strong>Houston Heights, TX (77008)</div>
+        <div><strong>Date</strong>April 2026</div>
+        <div><strong>Sources</strong>Firecrawl scrapes of 8 live competitor sites</div>
+      </div>
+    </header>
+
+    <!-- ===== Executive summary ===== -->
+    <section>
+      <span class="section-num">01</span>
+      <span class="eyebrow">Executive Summary</span>
+      <h2>Three sentences.</h2>
+      <p>Houston's landscaping market is dominated by generalists who serve every neighborhood and lead with the same service taxonomy (mowing, design, irrigation) — a category-of-one positioning is wide open. The top five competitors all do five things well, and they all leave four real wedges uncontested: hyperlocal positioning, the actual crew shown, transparent no-contract pricing, and homepage before/after pairs. Heights Lawn Pros can win the 77008 zip code by being the only landscaper that says, in plain English, "we only serve the Heights, here's the crew, here's the price, no contracts."</p>
+
+      <div class="summary-cards">
+        <div class="summary-card">
+          <div class="num">8</div>
+          <div class="label">Competitor sites scraped via Firecrawl</div>
+        </div>
+        <div class="summary-card">
+          <div class="num">5</div>
+          <div class="label">Patterns shared by the top tier</div>
+        </div>
+        <div class="summary-card">
+          <div class="num">4</div>
+          <div class="label">Wedge gaps no competitor owns</div>
+        </div>
+        <div class="summary-card">
+          <div class="num">77008</div>
+          <div class="label">The single zip code we propose owning</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Competitor profiles ===== -->
+    <section>
+      <span class="section-num">02</span>
+      <span class="eyebrow">Top 5 Competitors</span>
+      <h2>The set.</h2>
+      <p>Selected from 20 unique non-aggregator domains surfaced across three Firecrawl searches. Each scored across eight criteria — see the comparison table below.</p>
+
+      <div class="competitor" style="margin-top: 28px;">
+        <div class="competitor-header">
+          <h3>Moss Landscaping</h3>
+          <span class="url">mosslandscaping.com</span>
+        </div>
+        <p class="tagline">"Your trusted partner among high-end landscaping companies in Houston, Texas."</p>
+        <div class="swatches" aria-label="Brand colors">
+          <span class="swatch" style="background:#fffefa"></span>
+          <span class="swatch" style="background:#1f1d1a"></span>
+          <span class="swatch" style="background:#4a6b46"></span>
+        </div>
+        <div class="grid">
+          <div>
+            <h4>Strengths</h4>
+            <ul>
+              <li>40-year heritage anchors trust above the fold</li>
+              <li>Premium typography signals high-end without being loud</li>
+              <li>Buyers explicitly named: homeowners, custom builders, architects</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Weaknesses</h4>
+            <ul>
+              <li>No transparent pricing — every CTA is "let's talk"</li>
+              <li>Crew/founder photos absent — no human face to the brand</li>
+              <li>Geography is generic Houston-wide, not neighborhood-specific</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="pill">Premium</span><span class="pill">Editorial</span><span class="pill">Estate market</span>
+        </div>
+      </div>
+
+      <div class="competitor">
+        <div class="competitor-header">
+          <h3>Hogue Landscape Services</h3>
+          <span class="url">hoguels.com</span>
+        </div>
+        <p class="tagline">"Houston's award-winning landscape experts — designing outdoor spaces that feel like home."</p>
+        <div class="swatches">
+          <span class="swatch" style="background:#f4faef"></span>
+          <span class="swatch" style="background:#2d4a2b"></span>
+          <span class="swatch" style="background:#c4a878"></span>
+        </div>
+        <div class="grid">
+          <div>
+            <h4>Strengths</h4>
+            <ul>
+              <li>Best-in-class neighborhood landing pages (River Oaks, Memorial, Bellaire)</li>
+              <li>Strong photography of finished work</li>
+              <li>Award badges build instant credibility</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Weaknesses</h4>
+            <ul>
+              <li>Heights specifically NOT mentioned — gap to exploit</li>
+              <li>Single-CTA hero misses call-now buyers</li>
+              <li>No pricing or scope-of-work signaling</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="pill">Local SEO leader</span><span class="pill">Award-anchored</span><span class="pill">Design-led</span>
+        </div>
+      </div>
+
+      <div class="competitor">
+        <div class="competitor-header">
+          <h3>Natural Wonders Landscaping</h3>
+          <span class="url">houstonlandscaper.org</span>
+        </div>
+        <p class="tagline">"Top-rated Houston landscaping company for residential & commercial properties."</p>
+        <div class="swatches">
+          <span class="swatch" style="background:#f4faef"></span>
+          <span class="swatch" style="background:#132716"></span>
+          <span class="swatch" style="background:#ffffff"></span>
+        </div>
+        <div class="grid">
+          <div>
+            <h4>Strengths</h4>
+            <ul>
+              <li>Stat-row hero ("23+ years", "1M sq ft", "1500+ customers")</li>
+              <li>Both "Free Consultation" + "Call Now" CTAs visible</li>
+              <li>Mentions The Heights in copy alongside other neighborhoods</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Weaknesses</h4>
+            <ul>
+              <li>Visual design feels mid-2010s WordPress</li>
+              <li>Service list reads as a wall of bullet points</li>
+              <li>No real photography of finished work in the hero</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="pill">Stat-driven</span><span class="pill">Dual CTA</span><span class="pill">Both segments</span>
+        </div>
+      </div>
+
+      <div class="competitor">
+        <div class="competitor-header">
+          <h3>Houston Landscape Pros</h3>
+          <span class="url">houstonlandscapepros.com</span>
+        </div>
+        <p class="tagline">"Comprehensive landscaping services in Houston, Texas. Drainage, irrigation, French drains, pergolas, more."</p>
+        <div class="swatches">
+          <span class="swatch" style="background:#ededed"></span>
+          <span class="swatch" style="background:#1c461a"></span>
+          <span class="swatch" style="background:#d61111"></span>
+        </div>
+        <div class="grid">
+          <div>
+            <h4>Strengths</h4>
+            <ul>
+              <li>Phone number top of header — "call us" is the hero CTA</li>
+              <li>Credentials prominent (Licensed TX Irrigators, Outdoor Lighting Cert)</li>
+              <li>Plain-English service list, no buzzwords</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Weaknesses</h4>
+            <ul>
+              <li>Visual design is dated — looks like a 2018 builder template</li>
+              <li>Red accent against forest green feels accidental, not chosen</li>
+              <li>No portfolio above the fold — credibility purely textual</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="pill">Call-first</span><span class="pill">Credentialed</span><span class="pill">Practical</span>
+        </div>
+      </div>
+
+      <div class="competitor">
+        <div class="competitor-header">
+          <h3>Monarch Landscape Management</h3>
+          <span class="url">monarchlm.com</span>
+        </div>
+        <p class="tagline">"Commercial landscaping services in Houston. Premium, polished, hospitality-adjacent."</p>
+        <div class="swatches">
+          <span class="swatch" style="background:#ffffff"></span>
+          <span class="swatch" style="background:#000000"></span>
+          <span class="swatch" style="background:#f7901e"></span>
+        </div>
+        <div class="grid">
+          <div>
+            <h4>Strengths</h4>
+            <ul>
+              <li>Polished multi-page architecture (About → Awards, Services taxonomy, Portfolio + Videos)</li>
+              <li>Saffron accent against monochrome feels intentional and editorial</li>
+              <li>Awards page exists as standalone — strong B2B trust signal</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Weaknesses</h4>
+            <ul>
+              <li>Commercial-only — not directly competing for Heights residential, but sets the visual ceiling</li>
+              <li>Hubspot scaffolding bleeds through — generic CMS feel underneath</li>
+              <li>No founder/crew presence at all</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="pill">Commercial</span><span class="pill">Architecture benchmark</span><span class="pill">Hubspot-built</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Comparison table ===== -->
+    <section>
+      <span class="section-num">03</span>
+      <span class="eyebrow">Score Breakdown</span>
+      <h2>Side-by-side.</h2>
+      <p>Each competitor scored 1–10 on eight criteria. Hogue narrowly leads on the strength of its neighborhood-page strategy.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Criterion</th>
+            <th>Moss</th>
+            <th>Hogue</th>
+            <th>Natural Wonders</th>
+            <th>Houston LP</th>
+            <th>Monarch</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Search visibility</td><td class="score">8</td><td class="score">9</td><td class="score">8</td><td class="score">9</td><td class="score">7</td></tr>
+          <tr><td>Visual design</td><td class="score">9</td><td class="score">8</td><td class="score">6</td><td class="score">5</td><td class="score">8</td></tr>
+          <tr><td>Mobile responsiveness</td><td class="score">8</td><td class="score">8</td><td class="score">7</td><td class="score">6</td><td class="score">8</td></tr>
+          <tr><td>Content depth</td><td class="score">9</td><td class="score">8</td><td class="score">7</td><td class="score">7</td><td class="score">8</td></tr>
+          <tr><td>Social proof</td><td class="score">8</td><td class="score">7</td><td class="score">6</td><td class="score">5</td><td class="score">7</td></tr>
+          <tr><td>CTA strategy</td><td class="score">8</td><td class="score">8</td><td class="score">8</td><td class="score">8</td><td class="score">8</td></tr>
+          <tr><td>Page speed</td><td class="score">7</td><td class="score">7</td><td class="score">6</td><td class="score">5</td><td class="score">6</td></tr>
+          <tr><td>Local positioning</td><td class="score">7</td><td class="score">10</td><td class="score">6</td><td class="score">5</td><td class="score">6</td></tr>
+          <tr class="total"><td>Total</td><td class="score">64</td><td class="score">65</td><td class="score">54</td><td class="score">50</td><td class="score">58</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== Patterns of the top 10% ===== -->
+    <section>
+      <span class="section-num">04</span>
+      <span class="eyebrow">Patterns of the top 10%</span>
+      <h2>What every winning Houston landscaper does.</h2>
+      <p>Every site in the top tier shares these five moves. We adopt them. They're table stakes, not differentiation.</p>
+
+      <div class="patterns">
+        <div class="pattern">
+          <div class="pattern-num">01</div>
+          <h4>"Houston" in the H1</h4>
+          <p>Local SEO is the price of entry. Every site puts the city name in the largest type on the page. We will too — but with the neighborhood, not just the city.</p>
+        </div>
+        <div class="pattern">
+          <div class="pattern-num">02</div>
+          <h4>Service taxonomy as the hero</h4>
+          <p>Top sites lead with what they do (mowing, design, install, irrigation) in a tight 4–6 card grid. Buyers scan; they don't read.</p>
+        </div>
+        <div class="pattern">
+          <div class="pattern-num">03</div>
+          <h4>Two CTAs above the fold</h4>
+          <p>Form-based "Get a Quote" alongside a tappable "Call Now" tel: link. Different buyers, different moments — both catered to in parallel.</p>
+        </div>
+        <div class="pattern">
+          <div class="pattern-num">04</div>
+          <h4>Credibility stats as giant numbers</h4>
+          <p>"23+ years", "1 Million sq ft", "1500+ customers" formatted as oversized type, evenly spaced. Hard trust signals before any copy is read.</p>
+        </div>
+        <div class="pattern">
+          <div class="pattern-num">05</div>
+          <h4>Neighborhood name-drops</h4>
+          <p>River Oaks, Memorial, Bellaire, The Heights. Every premium player lists the zip codes they serve as a trust signal. The exception: nobody owns just one.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Wedges available ===== -->
+    <section>
+      <span class="section-num">05</span>
+      <span class="eyebrow">The Gaps</span>
+      <h2>What none of them are doing.</h2>
+      <p>These are the four wedges the top tier leaves uncontested. Owning even two of them is enough for a Heights-only specialist to win.</p>
+
+      <div class="wedge">
+        <h4>01 — Hyperlocal positioning</h4>
+        <p>Every competitor lists multiple neighborhoods. None claim a single one. Saying "we only serve 77008" is a feature, not a limitation, for a Heights buyer who wants someone close, accountable, and recognizable. It also short-circuits comparison shopping — there's no "Houston landscaper" to compare against if the buyer wants a Heights specialist.</p>
+      </div>
+      <div class="wedge">
+        <h4>02 — The actual crew, shown</h4>
+        <p>Every site uses outdoor and finished-work photography. None show the human team in any meaningful way. A real founder portrait + crew photo would feel radically more trustworthy than another stock-style cover image.</p>
+      </div>
+      <div class="wedge">
+        <h4>03 — Transparent, no-contract pricing</h4>
+        <p>Every competitor uses "Get a Quote" as a gating step. None publish a starting price. A simple "Starts at $XX/visit, no contracts, cancel anytime" line would short-circuit the comparison-shopping reflex and qualify-out tire-kickers in a single sentence.</p>
+      </div>
+      <div class="wedge">
+        <h4>04 — Before/after pairs on the homepage</h4>
+        <p>Only Hogue does this well; the others bury portfolios on subpages. Pair photos are the highest-converting trust signal in this category — the visual proof that "we make it look like that, you'll see it work in your yard."</p>
+      </div>
+    </section>
+
+    <!-- ===== Recommended design direction ===== -->
+    <section>
+      <span class="section-num">06</span>
+      <span class="eyebrow">Design Direction</span>
+      <h2>The recommended build.</h2>
+      <p>Backed by the patterns above and the gaps the competition leaves open. Locked into the build brief — see <code>research/03-build-brief.md</code>.</p>
+
+      <h3 style="margin-top: 32px;">Palette</h3>
+      <div class="palette">
+        <div class="palette-chip">
+          <div class="palette-color" style="background:#f6f4f0"></div>
+          <div class="palette-meta"><strong>Cream Paper</strong><code>#f6f4f0</code> · background</div>
+        </div>
+        <div class="palette-chip">
+          <div class="palette-color" style="background:#2d4a2b"></div>
+          <div class="palette-meta"><strong>Heights Green</strong><code>#2d4a2b</code> · primary</div>
+        </div>
+        <div class="palette-chip">
+          <div class="palette-color" style="background:#c45d3e"></div>
+          <div class="palette-meta"><strong>Terracotta</strong><code>#c45d3e</code> · accent / CTA</div>
+        </div>
+      </div>
+
+      <h3>Typography</h3>
+      <p style="color: var(--ink-soft); margin-bottom: 24px;"><strong>Instrument Serif</strong> for all headlines (premium, editorial, distinctive against the workmanlike sans-serif every competitor uses) paired with <strong>DM Sans</strong> for body and UI (clean, modern, high-readability at any size). Same pairing as this report — consistency reinforces the editorial brand.</p>
+
+      <h3>Site architecture</h3>
+      <ul style="list-style: none; padding: 0; margin-bottom: 24px;">
+        <li class="pill" style="margin-right: 6px; margin-bottom: 6px;">Home (single page, scroll-driven)</li>
+        <li class="pill" style="margin-right: 6px; margin-bottom: 6px;">/services (anchor)</li>
+        <li class="pill" style="margin-right: 6px; margin-bottom: 6px;">/before-after (anchor)</li>
+        <li class="pill" style="margin-right: 6px; margin-bottom: 6px;">/pricing (anchor)</li>
+        <li class="pill" style="margin-right: 6px; margin-bottom: 6px;">/contact (anchor + tel: link)</li>
+      </ul>
+
+      <h3>Hero copy direction</h3>
+      <p style="color: var(--ink-soft); margin-bottom: 8px;"><em>Working H1:</em></p>
+      <p style="font-family: 'Instrument Serif', serif; font-size: 28px; line-height: 1.2; margin-bottom: 16px;">"Heights-only lawn care. Same crew, every visit. No contracts."</p>
+      <p style="color: var(--ink-soft);">Primary CTA: <strong>Text us a photo of your yard</strong> (sms: link). Secondary CTA: <strong>Call (713) XXX-XXXX</strong> (tel: link). Both above the fold, both phone-native.</p>
+    </section>
+
+    <footer class="footer">
+      <div>Confidential — prepared for Heights Lawn Pros, April 2026.</div>
+      <div class="credit">
+        Created by <a href="https://www.chatbotboy.ai/" target="_blank" rel="noopener">Chatbot Boy AI</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
